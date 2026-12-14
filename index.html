@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nexora | Digital agency</title>
+<meta name="claude:search" content="A homepage for Nexora, a digital agency. Visitors can read about its process and services and start a project through a form or by email. It has a dark design with a loading counter, a rotating particle shape that changes on scroll, scroll reveals and a contact page with an inquiry form.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0b;--ink:#f2f2f0;--mute:#a9a9a9;--blue:#3b569e;--red:#ef3e4c;--line:#333;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#f7f7f5;--ink:#111;--mute:#555;--line:#ccc}}
+:root[data-theme="light"]{color-scheme:light;--bg:#f7f7f5;--ink:#111;--mute:#555;--line:#ccc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 1.06rem/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em}
+.wrap{width:min(1100px,100% - 2.5rem);margin:auto}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+#cursor-ring,#cursor-dot{position:fixed;left:0;top:0;z-index:30;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s,width .25s,height .25s,background .25s}
+#cursor-ring{width:38px;height:38px;border:1px solid rgba(242,242,240,.7)}
+#cursor-dot{width:5px;height:5px;background:var(--red)}
+body.cursor-ready #cursor-ring,body.cursor-ready #cursor-dot{opacity:1}
+body.cursor-hover #cursor-ring{width:58px;height:58px;border-color:var(--red)}
+body.cursor-hover #cursor-dot{background:var(--blue)}
+@media (pointer:fine){body.cursor-ready,body.cursor-ready a,body.cursor-ready button,body.cursor-ready input,body.cursor-ready select,body.cursor-ready textarea{cursor:none}}
+header,main,footer{position:relative}
+nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding:1.2rem 0}
+.logo{font-size:1.5rem;font-weight:800}
+nav div{display:flex;flex-wrap:wrap;gap:1.4rem}
+a{color:inherit;text-underline-offset:4px}
+nav a{text-decoration:none;font-weight:600}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1{font-size:clamp(2.8rem,9vw,6.8rem);font-weight:800;max-width:11ch;padding-top:6rem}
+.hero p{max-width:34rem;margin:1.5rem 0 2rem}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;cursor:pointer;font-family:inherit;font-size:1rem;font-weight:600;text-decoration:none;padding:.85rem 1.6rem;border-radius:99px}
+.hero .btn{margin-bottom:6rem}
+section{padding:5rem 0}
+h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;margin-bottom:1.5rem;max-width:18ch}
+.lead{font-size:1.35rem;max-width:40rem;color:var(--mute)}
+ol,ul{list-style:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.8rem;counter-reset:s}
+.steps li{counter-increment:s;border-top:4px solid var(--red);padding-top:1rem;color:var(--mute)}
+h3{font-size:1.45rem;font-weight:500;color:var(--ink);margin-bottom:.4rem}
+.steps h3::before{content:counter(s) ". "}
+.services li{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.5rem 2rem;padding:1.5rem 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.cta h2{max-width:none}.cta a.mail{display:block;margin-top:1.5rem;font-size:clamp(1.1rem,4vw,2rem);overflow-wrap:anywhere}
+footer{padding:2rem 0;color:var(--mute)}
+#loader{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-content:center;text-align:center;font-size:3rem;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+[hidden]{display:none!important}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:3rem;padding:4rem 0}
+.contact h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:500;padding:0 0 1.5rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.8rem 1.5rem;align-content:start}
+label{display:block;font-weight:600;font-size:.9rem;color:var(--mute)}
+input,select,textarea{display:block;width:100%;margin-top:.4rem;padding:.7rem 0;background:var(--bg);color:var(--ink);border:0;border-bottom:1px solid var(--line);font:inherit;transition:border-color .3s}
+input:focus,select:focus,textarea:focus{border-color:var(--red);outline:0}
+.full{grid-column:1/-1}
+</style>
+</head>
+<body>
+<div id="cursor-ring" aria-hidden="true"></div>
+<div id="cursor-dot" aria-hidden="true"></div>
+<div id="loader" aria-hidden="true">0%</div>
+<canvas aria-hidden="true"></canvas>
+<header>
+<div class="wrap">
+<nav><span class="logo">Nexora</span><div><a href="#home">Home</a><a href="#about">About</a><a href="#process">Process</a><a href="#services">Services</a><a href="#contact">Contact</a></div></nav>
+</div>
+</header>
+<main id="home">
+<div class="wrap"><h1>Ideas, connected to results.</h1>
+<p>Nexora is a digital agency that designs and builds brands, websites and software for growing businesses.</p>
+<a class="btn" href="#contact">Start a project</a>
+</div>
+<section id="about" class="wrap">
+<h2>One team, from first sketch to launch</h2>
+<p class="lead">Strategy, design and development sit together here. You explain your goal once, and the same people carry it through to a finished product.</p>
+</section>
+<section id="process" class="wrap">
+<h2>How a project runs</h2>
+<ol class="steps">
+<li><h3>Discover</h3>We learn your business, your customers and what success looks like.</li>
+<li><h3>Design</h3>We shape the plan, the identity and the screens, then refine them with you.</li>
+<li><h3>Build</h3>We develop a fast, responsive product and test it on real devices.</li>
+<li><h3>Grow</h3>We launch, measure what works and keep improving it.</li>
+</ol>
+</section>
+<section id="services" class="wrap">
+<h2>What we do</h2>
+<ul class="services">
+<li><h3>Web, app and software development</h3><p>Websites, mobile apps and business tools that are easy to use and maintain.</p></li>
+<li><h3>Branding and creative design</h3><p>Logos, visual identity and interface design.</p></li>
+<li><h3>Digital marketing and growth</h3><p>Search, paid campaigns and reporting you can act on.</p></li>
+<li><h3>Social media and content</h3><p>Planning, writing and publishing that keeps your audience engaged.</p></li>
+<li><h3>AI and automation</h3><p>Assistants and workflows that remove repetitive work.</p></li>
+<li><h3>Video and motion</h3><p>Product videos, animation and short-form clips.</p></li>
+</ul>
+</section>
+<section class="cta wrap">
+<h2>Have a project in mind?</h2>
+<p style="margin-bottom:2rem">Let’s build something great.</p>
+<a class="btn" href="#contact">Start a project</a>
+<a class="mail" href="mailto:tahahyder47@gmail.com">tahahyder47@gmail.com</a>
+</section>
+</main>
+<main id="contactPage" class="wrap contact" hidden>
+<div><p style="color:var(--red);font-weight:600">Tell us about your project</p>
+<h1>Share the brief. We’ll take it from there.</h1>
+<p>Give us a little context and your inquiry will reach the Nexora team.</p>
+<p style="margin-top:1.5rem"><a href="mailto:tahahyder47@gmail.com">tahahyder47@gmail.com</a></p></div>
+<form class="fields">
+<label>Your name *<input name="Name" required placeholder="Full name"></label>
+<label>Work email *<input name="Email" type="email" required placeholder="name@company.com"></label>
+<label>Company<input name="Company" placeholder="Company name"></label>
+<label>Your region *<select name="Region" required><option value="">Select a region</option><option>UK</option><option>USA</option><option>Canada</option><option>UAE</option><option>Pakistan</option></select></label>
+<label class="full">What can we help with? *<select name="Service" required><option value="">Select a service</option><option>Web, app and software development</option><option>Branding and creative design</option><option>Digital marketing and growth</option><option>Social media and content</option><option>AI and automation</option><option>Video and motion</option></select></label>
+<label class="full">Project details *<textarea name="Details" rows="4" required placeholder="Your goals, requirements and preferred timeline"></textarea></label>
+<div class="full"><button class="btn" type="button" id="send">Prepare email</button><p id="out" role="status" style="margin-top:1rem"></p></div>
+</form>
+</main>
+<footer><div class="wrap">© 2026 Nexora. All rights reserved.</div></footer>
+<script>
+const $=q=>document.querySelector(q),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// loader
+let n=still?100:0;const L=$('#loader');
+(function load(){n=Math.min(100,n+2);L.textContent=n+'%';n<100?requestAnimationFrame(load):L.classList.add('done')})();
+// reveal on scroll
+if(!still){const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));
+document.querySelectorAll('main h1,main h2,.lead,.steps li,.services li,.fields').forEach(el=>{el.classList.add('rv');io.observe(el)})}
+// pages
+function route(){const h=location.hash.slice(1),c=h==='contact';$('#home').hidden=c;$('#contactPage').hidden=!c;
+const t=!c&&h&&h!=='home'&&document.getElementById(h);t?t.scrollIntoView():scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+// form
+$('#send').onclick=()=>{const f=$('form');if(!f.reportValidity())return;
+const body=[...new FormData(f)].map(([k,v])=>k+': '+v).join('\n');
+const a=document.createElement('a');a.href='mailto:tahahyder47@gmail.com?subject=Project%20inquiry&body='+encodeURIComponent(body);a.target='_blank';a.textContent='Open your email app to send it';
+$('#out').replaceChildren(a)};
+// particle cloud: sphere, ring, wave
+const c=$('canvas'),x=c.getContext('2d'),N=800,T=Math.PI*2;
+const shapes=[[],[],[]];
+for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),t=i*2.39996,u=Math.random()*T,v=Math.random()*T,gx=(i%40)/20-1,gz=Math.floor(i/40)/10-1;
+shapes[0].push([r*Math.cos(t),y,r*Math.sin(t)]);
+shapes[1].push([(1+.3*Math.cos(v))*Math.cos(u),.3*Math.sin(v),(1+.3*Math.cos(v))*Math.sin(u)]);
+shapes[2].push([gx*1.4,Math.sin(gx*4+gz*3)*.3,gz*1.4])}
+const P=shapes[0].map(p=>p.slice());let w,h,mx=0,my=0,smx=.5,smy=.5,pxm=-100,pym=-100,a=0;
+function size(){w=c.width=innerWidth;h=c.height=innerHeight;draw()}
+function draw(){x.clearRect(0,0,w,h);
+const max=document.documentElement.scrollHeight-h,S=shapes[Math.min(2,Math.floor((max>0?scrollY/max:0)*3))];
+if(!still)a+=.003;smx+=(mx-smx)*.06;smy+=(my-smy)*.06;
+const ry=a+smx*.9,rx=.38+smy*.7,R=Math.min(w,h)*.38;
+P.forEach((p,i)=>{for(let k=0;k<3;k++)p[k]+=(S[i][k]-p[k])*.04;
+const X=p[0]*Math.cos(ry)+p[2]*Math.sin(ry),Z=p[2]*Math.cos(ry)-p[0]*Math.sin(ry),Y=p[1]*Math.cos(rx)-Z*Math.sin(rx),D=p[1]*Math.sin(rx)+Z*Math.cos(rx),k=3/(3+D);
+let px=w*(w>800?.68:.5)+X*R*k,py=h/2+Y*R*k;
+const dx=px-pxm,dy=py-pym,dist=Math.sqrt(dx*dx+dy*dy),radius=150;
+if(dist<radius){const force=(1-dist/radius)*24,angle=Math.atan2(dy,dx);px+=Math.cos(angle)*force;py+=Math.sin(angle)*force}
+const s=3*k;
+x.fillStyle=i%5?'#7e98d7':'#ef3e4c';x.beginPath();x.moveTo(px,py-s);x.lineTo(px+s,py+s);x.lineTo(px-s,py+s);x.fill()})}
+const ring=$('#cursor-ring'),dot=$('#cursor-dot');
+let cursorX=-100,cursorY=-100,ringX=-100,ringY=-100;
+addEventListener('pointermove',e=>{
+mx=(e.clientX/w-.5)*.8;my=(e.clientY/h-.5)*.5;pxm=e.clientX;pym=e.clientY;cursorX=e.clientX;cursorY=e.clientY;
+document.body.classList.add('cursor-ready');
+});
+addEventListener('pointerleave',()=>{document.body.classList.remove('cursor-ready')});
+document.querySelectorAll('a,button,input,select,textarea').forEach(el=>{el.addEventListener('pointerenter',()=>document.body.classList.add('cursor-hover'));el.addEventListener('pointerleave',()=>document.body.classList.remove('cursor-hover'))});
+document.querySelectorAll('.btn').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);el.style.transform=`translate(${dx*.08}px,${dy*.12}px)`});el.addEventListener('pointerleave',()=>{el.style.transform=''})});
+(function cursor(){ringX+=(cursorX-ringX)*.14;ringY+=(cursorY-ringY)*.14;ring.style.left=ringX+'px';ring.style.top=ringY+'px';dot.style.left=cursorX+'px';dot.style.top=cursorY+'px';requestAnimationFrame(cursor)})();
+addEventListener('resize',size);size();
+if(!still)(function loop(){draw();requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
