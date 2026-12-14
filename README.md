@@ -21,7 +21,7 @@ A responsive one-page website for Nexora, a digital agency that provides brandin
 
 ## Run Locally
 
-Open `Nexora _ Digital agency.html` directly in a browser, or run a local server:
+Open `index.html` directly in a browser, or run a local server:
 
 ```bash
 python -m http.server 8000
@@ -33,7 +33,7 @@ Then visit `http://localhost:8000`.
 
 ```text
 Nexora/
-|-- Nexora _ Digital agency.html
+|-- index.html
 `-- README.md
 ```
 
